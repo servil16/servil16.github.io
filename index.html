@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小超辅助网_手游辅助工具_脚本资源与使用教程</title>
+<meta name="description" content="小超辅助网聚焦手游辅助工具与脚本资源，提供辅助工具条目库、版本更新记录、安装与防封策略、兼容性对照及新手入门教程，适合手游玩家与脚本爱好者查阅。">
+<meta name="keywords" content="手游辅助工具,脚本资源,防封策略,辅助更新记录,辅助兼容性">
+<style>
+:root{
+  --ink:#0e1726;
+  --ink-2:#33415c;
+  --ink-3:#5b6b85;
+  --line:#e2e8f2;
+  --line-2:#eef2f9;
+  --bg:#f5f7fb;
+  --panel:#ffffff;
+  --brand:#1f5eff;
+  --brand-2:#0b3ec9;
+  --brand-soft:#eaf0ff;
+  --accent:#00b894;
+  --accent-soft:#e6faf5;
+  --warn:#ff7a2f;
+  --warn-soft:#fff2e8;
+  --radius:14px;
+  --radius-sm:9px;
+  --shadow:0 2px 4px rgba(16,32,64,.04),0 8px 24px rgba(16,32,64,.06);
+  --shadow-lg:0 12px 36px rgba(16,32,64,.10);
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sticky-h:104px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700;letter-spacing:.2px}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+
+/* ============ 吸顶区 ============ */
+.sticky-wrap{position:sticky;top:0;z-index:60}
+.notice-bar{
+  background:linear-gradient(90deg,#0b3ec9,#1f5eff 55%,#3a7bff);
+  color:#fff;font-size:13px;padding:0 16px;
+}
+.notice-inner{
+  max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:12px;
+  min-height:36px;flex-wrap:wrap;
+}
+.notice-tag{
+  background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;
+  font-size:12px;font-weight:700;letter-spacing:.5px;flex:none;
+}
+.notice-inner a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.notice-marquee{overflow:hidden;flex:1;min-width:180px}
+.notice-marquee ul{display:flex;gap:26px;flex-wrap:wrap}
+.notice-marquee li{white-space:nowrap;opacity:.96}
+.notice-marquee li::before{content:"·";margin-right:8px;opacity:.6}
+
+.site-header{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{
+  max-width:1360px;margin:0 auto;padding:12px 16px;
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:18px;font-weight:800;letter-spacing:.5px}
+.brand-sub{font-size:11px;color:var(--ink-3);letter-spacing:1.6px}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.main-nav a{
+  font-size:14px;color:var(--ink-2);padding:7px 11px;border-radius:8px;
+  transition:background .15s,color .15s;white-space:nowrap;
+}
+.main-nav a:hover{background:var(--brand-soft);color:var(--brand-2)}
+.header-actions{display:flex;align-items:center;gap:10px;flex:none}
+.search-box{position:relative}
+.search-box input{
+  width:200px;padding:8px 12px 8px 32px;border:1px solid var(--line);
+  border-radius:999px;font-size:13px;background:#f8fafd;color:var(--ink);
+  transition:border-color .15s,background .15s;
+}
+.search-box input:focus{background:#fff;border-color:var(--brand);outline:none}
+.search-box svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.5}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.16s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(31,94,255,.28)}
+.btn-primary:hover{background:var(--brand-2)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ============ 首屏 ============ */
+.hero{
+  background:
+    radial-gradient(900px 380px at 82% -10%,rgba(31,94,255,.16),transparent 62%),
+    radial-gradient(700px 340px at 8% 110%,rgba(0,184,148,.14),transparent 60%),
+    #fff;
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  max-width:1360px;margin:0 auto;padding:44px 16px 46px;
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px;align-items:center;
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+  color:var(--brand-2);background:var(--brand-soft);border:1px solid #d7e2ff;
+  padding:5px 13px;border-radius:999px;letter-spacing:.4px;
+}
+.hero h1{
+  font-size:clamp(30px,4.2vw,46px);margin:16px 0 14px;letter-spacing:1px;
+  background:linear-gradient(100deg,#0e1726 25%,#1f5eff 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-lead{font-size:16px;color:var(--ink-2);max-width:560px;line-height:1.85}
+.hero-stats{display:flex;gap:26px;margin:22px 0 24px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats b{font-size:22px;color:var(--brand-2);letter-spacing:.5px}
+.hero-stats span{font-size:12.5px;color:var(--ink-3)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{position:relative}
+.hero-visual svg{width:100%;height:auto;filter:drop-shadow(0 18px 40px rgba(16,32,64,.14))}
+
+/* ============ 布局 ============ */
+.layout{
+  max-width:1360px;margin:0 auto;padding:34px 16px 10px;
+  display:grid;grid-template-columns:184px minmax(0,1fr) 268px;gap:28px;
+  align-items:start;
+}
+section[id],div[id]{scroll-margin-top:var(--sticky-h)}
+
+/* 左频道栏 */
+.channel-col{position:sticky;top:calc(var(--sticky-h) + 12px)}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.panel-head{
+  padding:13px 16px;border-bottom:1px solid var(--line-2);
+  font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;
+}
+.panel-head::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--brand)}
+.channel-list{padding:8px}
+.channel-list a{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 11px;border-radius:8px;font-size:14px;color:var(--ink-2);transition:.15s;
+}
+.channel-list a:hover{background:var(--brand-soft);color:var(--brand-2)}
+.channel-list em{
+  font-style:normal;font-size:11px;color:var(--ink-3);background:#f2f5fb;
+  border-radius:999px;padding:1px 7px;
+}
+.channel-foot{padding:10px 14px;border-top:1px solid var(--line-2);font-size:12px;color:var(--ink-3)}
+
+/* 主内容 */
+.main-col{min-width:0;display:flex;flex-direction:column;gap:26px}
+.section{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow);
+}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.section-title{font-size:19px;display:flex;align-items:center;gap:10px}
+.section-title::before{content:"";width:6px;height:19px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--accent))}
+.section-desc{font-size:13px;color:var(--ink-3);margin:8px 0 18px;line-height:1.7}
+.section-link{font-size:13px;color:var(--brand);font-weight:600;white-space:nowrap}
+.section-link:hover{color:var(--brand-2);text-decoration:underline}
+
+/* 概览 */
+.overview-body{font-size:14.6px;color:var(--ink-2);line-height:1.9}
+.overview-body p+p{margin-top:12px}
+.overview-body strong{color:var(--ink);font-weight:700}
+.overview-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.overview-tags span{
+  font-size:12.5px;color:var(--brand-2);background:var(--brand-soft);
+  border:1px solid #dbe5ff;padding:3px 11px;border-radius:999px;
+}
+
+/* 卡片网格 */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:16px}
+.card{
+  border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;
+  background:#fff;display:flex;flex-direction:column;transition:.18s;
+}
+.card:hover{border-color:#c9d8ff;box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.card-thumb{position:relative;aspect-ratio:4/3;background:var(--line-2)}
+.card-thumb img{width:100%;height:100%;object-fit:cover}
+.card-badge{
+  position:absolute;left:9px;top:9px;font-size:11.5px;font-weight:700;color:#fff;
+  background:rgba(14,23,38,.72);backdrop-filter:blur(4px);padding:2px 9px;border-radius:6px;
+}
+.card-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-title{font-size:15px;font-weight:700;line-height:1.45}
+.card-title a:hover{color:var(--brand)}
+.card-note{font-size:13px;color:var(--ink-3);line-height:1.7;flex:1}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px}
+.card-tags span{font-size:11.5px;color:var(--ink-2);background:#f3f6fc;border-radius:5px;padding:2px 7px}
+.card-meta{
+  display:flex;justify-content:space-between;align-items:center;font-size:12px;
+  color:var(--ink-3);border-top:1px dashed var(--line);padding-top:9px;
+}
+.card-meta b{color:var(--warn);font-weight:700}
+
+/* 更新动态列表 */
+.update-list{display:flex;flex-direction:column}
+.update-item{
+  display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;
+  padding:13px 2px;border-bottom:1px dashed var(--line);align-items:baseline;
+}
+.update-item:last-child{border-bottom:none}
+.update-time{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.update-main{min-width:0}
+.update-name{font-size:14.5px;font-weight:700}
+.update-name:hover{color:var(--brand)}
+.update-desc{font-size:13px;color:var(--ink-3);margin-top:2px}
+.update-type{
+  font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;
+  background:var(--accent-soft);color:#00846b;white-space:nowrap;
+}
+.update-type.hot{background:var(--warn-soft);color:#c9560f}
+
+/* 分类入口 */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cat-item{
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;
+  display:flex;flex-direction:column;gap:5px;transition:.16s;background:#fcfdff;
+  text-align:left;cursor:pointer;font-family:inherit;
+}
+.cat-item:hover,.cat-item[aria-pressed="true"]{
+  border-color:var(--brand);background:var(--brand-soft);box-shadow:0 4px 14px rgba(31,94,255,.12);
+}
+.cat-item strong{font-size:14.5px}
+.cat-item span{font-size:12px;color:var(--ink-3);line-height:1.55}
+.filter-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:0 0 16px;font-size:13px;color:var(--ink-3);
+}
+.filter-bar .chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:5px 13px;font-size:13px;cursor:pointer;color:var(--ink-2);transition:.15s;
+}
+.filter-bar .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-empty{
+  display:none;padding:22px;text-align:center;color:var(--ink-3);font-size:13.5px;
+  background:#f8fafd;border:1px dashed var(--line);border-radius:var(--radius-sm);
+}
+.filter-empty.show{display:block}
+
+/* 深度解析 */
+.article-body{font-size:14.8px;color:var(--ink-2);line-height:1.95}
+.article-body h3{font-size:16.5px;color:var(--ink);margin:22px 0 9px;padding-left:11px;border-left:4px solid var(--brand);line-height:1.4}
+.article-body h3:first-child{margin-top:4px}
+.article-body p+p{margin-top:11px}
+.article-body ul{margin:10px 0;display:flex;flex-direction:column;gap:7px}
+.article-body li{padding-left:18px;position:relative}
+.article-body li::before{content:"";position:absolute;left:4px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.article-body strong{color:var(--ink)}
+.compare-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+.compare-table th,.compare-table td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+.compare-table th{background:#f5f8ff;font-weight:700;color:var(--ink)}
+.compare-table td{color:var(--ink-2)}
+
+/* 步骤 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:6px}
+.step{
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px;
+  background:linear-gradient(180deg,#fbfcff,#fff);
+}
+.step-no{
+  width:28px;height:28px;border-radius:8px;background:var(--brand);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;
+  margin-bottom:10px;
+}
+.step h4{font-size:14.5px;margin-bottom:6px}
+.step p{font-size:13px;color:var(--ink-3);line-height:1.7}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:9px}
+.faq-list details{
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:#fcfdff;overflow:hidden;
+}
+.faq-list details[open]{border-color:#c9d8ff;background:#fff;box-shadow:0 3px 12px rgba(31,94,255,.07)}
+.faq-list summary{
+  cursor:pointer;padding:13px 16px;font-size:14.5px;font-weight:600;color:var(--ink);
+  list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{
+  content:"+";font-size:19px;font-weight:400;color:var(--brand);flex:none;line-height:1;
+}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list .faq-a{padding:0 16px 15px;font-size:13.8px;color:var(--ink-3);line-height:1.85}
+
+/* 评论 */
+.comment-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:13px}
+.comment{
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;background:#fcfdff;
+  display:flex;flex-direction:column;gap:8px;
+}
+.comment-head{display:flex;align-items:center;gap:9px}
+.avatar{
+  width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#fff;background:var(--brand);
+}
+.comment-name{font-size:13.5px;font-weight:700}
+.comment-date{font-size:11.5px;color:var(--ink-3)}
+.comment p{font-size:13.4px;color:var(--ink-2);line-height:1.75}
+.comment .on{color:var(--brand);font-weight:600}
+
+/* 资讯 */
+.news-list{display:flex;flex-direction:column;gap:14px}
+.news-item{display:grid;grid-template-columns:132px minmax(0,1fr);gap:15px;align-items:start}
+.news-item img{width:132px;height:88px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--line)}
+.news-title{font-size:14.8px;font-weight:700;line-height:1.5}
+.news-title:hover{color:var(--brand)}
+.news-meta{font-size:12px;color:var(--ink-3);margin:5px 0 5px}
+.news-sum{font-size:13.2px;color:var(--ink-3);line-height:1.75}
+
+/* 标签索引 */
+.tag-index{display:flex;flex-wrap:wrap;gap:9px}
+.tag-index a{
+  font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  color:var(--ink-2);background:#fcfdff;transition:.15s;
+}
+.tag-index a:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+
+/* 榜单 */
+.rank-list{display:flex;flex-direction:column}
+.rank-item{
+  display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;
+  align-items:center;padding:11px 2px;border-bottom:1px dashed var(--line);
+}
+.rank-item:last-child{border-bottom:none}
+.rank-no{
+  width:24px;height:24px;border-radius:7px;background:#eef2f9;color:var(--ink-3);
+  display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;
+}
+.rank-item:nth-child(1) .rank-no{background:linear-gradient(135deg,#ff8a3d,#ff5a2f);color:#fff}
+.rank-item:nth-child(2) .rank-no{background:linear-gradient(135deg,#7ba7ff,#3d6dff);color:#fff}
+.rank-item:nth-child(3) .rank-no{background:linear-gradient(135deg,#5fd6b4,#00a884);color:#fff}
+.rank-name{font-size:14px;font-weight:600;line-height:1.5}
+.rank-sub{font-size:12px;color:var(--ink-3);margin-top:2px}
+.rank-score{font-size:12.5px;color:var(--warn);font-weight:700;white-space:nowrap}
+
+/* 右辅助栏 */
+.side-col{display:flex;flex-direction:column;gap:20px;position:sticky;top:calc(var(--sticky-h) + 12px)}
+.side-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.side-body{padding:12px 15px 15px}
+.hot-list{display:flex;flex-direction:column;gap:2px}
+.hot-list a{
+  display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;font-size:13.4px;
+  padding:8px 0;border-bottom:1px dashed var(--line-2);color:var(--ink-2);align-items:start;
+}
+.hot-list a:last-child{border-bottom:none}
+.hot-list a:hover{color:var(--brand)}
+.hot-list i{font-style:normal;font-weight:800;font-size:12.5px;color:var(--ink-3)}
+.hot-list a:nth-child(-n+3) i{color:var(--warn)}
+.timeline{display:flex;flex-direction:column;gap:0;padding-left:6px}
+.tl-item{
+  position:relative;padding:0 0 15px 18px;border-left:2px solid var(--line-2);
+}
+.tl-item:last-child{border-left-color:transparent;padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;
+  background:#fff;border:2px solid var(--brand);
+}
+.tl-date{font-size:11.5px;color:var(--brand);font-weight:700}
+.tl-text{font-size:13px;color:var(--ink-2);line-height:1.65;margin-top:2px}
+.side-note{font-size:12.5px;color:var(--ink-3);line-height:1.7}
+
+/* 页尾 */
+.site-footer{background:#0e1726;color:#b9c6da;margin-top:38px;padding:40px 16px 22px}
+.footer-inner{max-width:1360px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footer-brand .brand-name{color:#fff}
+.footer-brand .brand-sub{color:#7c8ca6}
+.footer-desc{font-size:13px;line-height:1.85;color:#93a3ba;max-width:330px}
+.footer-col h4{font-size:13.5px;color:#fff;margin-bottom:12px;letter-spacing:.5px}
+.footer-col a{display:block;font-size:13px;color:#93a3ba;padding:4px 0}
+.footer-col a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid #1f2b3f;margin-top:28px;padding-top:16px;
+  font-size:12.5px;color:#75859d;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.footer-bottom p{line-height:1.7}
+
+/* 响应式 */
+@media (max-width:1180px){
+  .layout{grid-template-columns:184px minmax(0,1fr);gap:24px}
+  .side-col{grid-column:1/-1;position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;flex-direction:row}
+}
+@media (max-width:1024px){
+  :root{--sticky-h:100px}
+  .hero-inner{grid-template-columns:1fr;gap:30px;padding:34px 16px 38px}
+  .hero-visual{max-width:520px}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .channel-col{position:static;order:2}
+  .main-col{order:1}
+  .side-col{order:3}
+  .channel-list{display:flex;flex-wrap:wrap;gap:6px}
+  .channel-list a{flex:1 1 auto;min-width:118px;justify-content:center;background:#f8fafd}
+}
+@media (max-width:740px){
+  :root{--sticky-h:132px}
+  body{font-size:14.5px}
+  .header-inner{padding:10px 14px;gap:12px}
+  .main-nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .main-nav a{white-space:nowrap;background:#f5f8ff}
+  .header-actions{flex:1;justify-content:flex-end}
+  .search-box input{width:132px}
+  .btn{padding:8px 14px;font-size:13px}
+  .hero h1{font-size:28px}
+  .hero-lead{font-size:14.5px}
+  .hero-stats{gap:18px}
+  .section{padding:18px 15px}
+  .update-item{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .update-time{grid-column:1/-1;font-size:11.5px}
+  .news-item{grid-template-columns:1fr;gap:9px}
+  .news-item img{width:100%;height:150px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:22px}
+  .footer-desc{max-width:none}
+  .compare-table{font-size:12.5px}
+  .compare-table th,.compare-table td{padding:7px 8px}
+}
+@media (max-width:420px){
+  .card-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .comment-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- ============ 吸顶公告 + 页头 ============ -->
+<div class="sticky-wrap">
+  <div class="notice-bar">
+    <div class="notice-inner">
+      <span class="notice-tag">更新</span>
+      <div class="notice-marquee">
+        <ul>
+          <li>本周新增 12 条辅助工具档案，含 4 款云手机适配方案</li>
+          <li>「星轨挂机助手」v3.7.2 已上线，修复安卓 15 授权弹窗</li>
+          <li>11 月 25 日脚本兼容性对照表已同步 9 款主流机型</li>
+        </ul>
+      </div>
+      <a href="/#update">查看全部更新</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/#top" aria-label="小超辅助网首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="小超辅助网标志">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3a7bff"/><stop offset="1" stop-color="#00b894"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="url(#lg1)"/>
+          <path d="M12 25.5 L18 13 L24 25.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 21.5 H21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="27.5" cy="14" r="3.2" fill="#fff" opacity=".92"/>
+          <path d="M27.5 19.5 V26" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">小超辅助网</span>
+          <span class="brand-sub">GAME TOOLKIT</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/#overview">领域概览</a>
+        <a href="/#picks">精选工具</a>
+        <a href="/#update">更新动态</a>
+        <a href="/#category">分类入口</a>
+        <a href="/#deep">深度解析</a>
+        <a href="/#guide">体验指南</a>
+        <a href="/#faq">常见问答</a>
+        <a href="/#comments">玩家评论</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="7" cy="7" r="5" stroke="#33415c" stroke-width="1.8" fill="none"/>
+            <path d="M11 11 L14.5 14.5" stroke="#33415c" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input id="siteSearch" type="search" placeholder="搜索工具 / 脚本 / 机型" aria-label="站内搜索工具、脚本与机型">
+        </div>
+        <a class="btn btn-primary" href="/#picks">工具库</a>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- ============ 首屏 ============ -->
+<div class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-kicker">辅助工具档案 · 脚本资源 · 兼容性对照</span>
+      <h1>小超辅助网</h1>
+      <p class="hero-lead">
+        收录手游辅助工具、挂机脚本与机型适配方案的条目型资料站。每条档案都写明版本号、适配系统、授权方式和已知风险，
+        帮助你在投入时间前先判断这款工具是否适合自己的设备与玩法。
+      </p>
+      <div class="hero-stats">
+        <div><b>386</b><span>工具档案条目</span></div>
+        <div><b>9</b><span>主流机型对照</span></div>
+        <div><b>1,240</b><span>条玩家实测反馈</span></div>
+        <div><b>24h</b><span>版本更新巡查</span></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/#picks">浏览精选工具</a>
+        <a class="btn btn-ghost" href="/#guide">新手入门路径</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 420 320" role="presentation">
+        <defs>
+          <linearGradient id="cardG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eaf0ff"/>
+          </linearGradient>
+          <linearGradient id="barG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#1f5eff"/><stop offset="1" stop-color="#00b894"/>
+          </linearGradient>
+        </defs>
+        <rect x="18" y="26" width="384" height="268" rx="20" fill="url(#cardG)" stroke="#dbe5ff"/>
+        <rect x="40" y="48" width="130" height="10" rx="5" fill="#c9d8ff"/>
+        <rect x="40" y="68" width="86" height="8" rx="4" fill="#e2e8f2"/>
+        <rect x="40" y="96" width="168" height="78" rx="12" fill="#fff" stroke="#e2e8f2"/>
+        <rect x="54" y="110" width="56" height="8" rx="4" fill="#1f5eff" opacity=".75"/>
+        <rect x="54" y="126" width="120" height="6" rx="3" fill="#e2e8f2"/>
+        <rect x="54" y="140" width="96" height="6" rx="3" fill="#e2e8f2"/>
+        <rect x="54" y="154" width="64" height="6" rx="3" fill="#e2e8f2"/>
+        <rect x="224" y="96" width="158" height="78" rx="12" fill="#fff" stroke="#e2e8f2"/>
+        <rect x="238" y="110" width="70" height="8" rx="4" fill="#00b894" opacity=".8"/>
+        <rect x="238" y="126" width="118" height="6" rx="3" fill="#e2e8f2"/>
+        <rect x="238" y="140" width="88" height="6" rx="3" fill="#e2e8f2"/>
+        <rect x="238" y="154" width="52" height="6" rx="3" fill="#e2e8f2"/>
+        <rect x="40" y="192" width="342" height="80" rx="12" fill="#fff" stroke="#e2e8f2"/>
+        <rect x="56" y="240" width="30" height="18" rx="4" fill="url(#barG)" opacity=".55"/>
+        <rect x="94" y="222" width="30" height="36" rx="4" fill="url(#barG)" opacity=".7"/>
+        <rect x="132" y="208" width="30" height="50" rx="4" fill="url(#barG)" opacity=".85"/>
+        <rect x="170" y="230" width="30" height="28" rx="4" fill="url(#barG)" opacity=".6"/>
+        <rect x="208" y="200" width="30" height="58" rx="4" fill="url(#barG)"/>
+        <rect x="246" y="216" width="30" height="42" rx="4" fill="url(#barG)" opacity=".8"/>
+        <rect x="284" y="234" width="30" height="24" rx="4" fill="url(#barG)" opacity=".5"/>
+        <rect x="322" y="210" width="30" height="48" rx="4" fill="url(#barG)" opacity=".75"/>
+        <circle cx="360" cy="70" r="22" fill="#eaf0ff" stroke="#c9d8ff"/>
+        <path d="M352 70 L358 76 L369 64" stroke="#1f5eff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 主体三栏 ============ -->
+<div class="layout">
+
+  <!-- 左频道栏 -->
+  <aside class="channel-col">
+    <div class="panel">
+      <div class="panel-head">频道索引</div>
+      <nav class="channel-list" aria-label="频道索引">
+        <a href="/#category">挂机脚本 <em>96</em></a>
+        <a href="/#category">按键映射 <em>54</em></a>
+        <a href="/#category">云手机方案 <em>41</em></a>
+        <a href="/#category">图像识别 <em>33</em></a>
+        <a href="/#category">多开管理 <em>48</em></a>
+        <a href="/#category">性能调优 <em>37</em></a>
+        <a href="/#category">防封检测 <em>29</em></a>
+        <a href="/#category">新手教程 <em>62</em></a>
+        <a href="/#deep">兼容性对照 <em>18</em></a>
+        <a href="/#rank">工具榜单 <em>—</em></a>
+      </nav>
+      <div class="channel-foot">档案按最近一次实测更新排序</div>
+    </div>
+  </aside>
+
+  <!-- 主内容 -->
+  <main class="main-col">
+
+    <!-- 1. 领域概览 -->
+    <section class="section" id="overview">
+      <div class="section-head">
+        <h2 class="section-title">手游辅助工具领域概览</h2>
+        <a class="section-link" href="/#deep">看深度解析 →</a>
+      </div>
+      <div class="overview-body">
+        <p>
+          手游辅助工具并不是一个单一品类。按使用场景拆开，至少包括四类方向：一是<strong>挂机脚本</strong>，用固定循环完成日常任务、刷素材、跑图鉴；
+          二是<strong>按键映射与手势录制</strong>，把复杂的多指操作固化成一次点击，常见于动作类和射击类手游；
+          三是<strong>云手机与多开管理</strong>，把账号跑在远端设备上，实现离线托管与批量切换；
+          四是<strong>性能调优与画面参数</strong>，通过帧率、分辨率、温控策略的调整让中端机型稳定运行。
+        </p>
+        <p>
+          这四类的技术门槛与风险差别很大。按键映射基本只依赖系统无障碍权限，卸载即恢复；挂机脚本需要读取屏幕内容，
+          对分辨率与系统版本敏感；云手机方案则把风险转移到账号侧，需要关注设备指纹与登录环境的一致性。
+          小超辅助网把每个条目拆成版本号、适配系统、权限清单、实测机型与已知问题五栏，就是为了让这些差异可以被逐条比对。
+        </p>
+        <p>
+          当前值得关注的具体变化有三件。其一是安卓 15 对无障碍服务的授权流程做了调整，导致「星轨挂机助手」「夜航自动战斗」等
+          一批老版本脚本在首次启动时会卡在授权弹窗；其二是主流云手机厂商在 11 月陆续上线了独立设备指纹功能，
+          多开环境的隔离度明显提升；其三是以图像识别替代坐标点击的新一代脚本开始普及，跨分辨率迁移时不再需要重新录制轨迹。
+        </p>
+        <div class="overview-tags">
+          <span>挂机脚本</span><span>按键映射</span><span>云手机多开</span><span>图像识别脚本</span>
+          <span>防封检测</span><span>安卓 15 适配</span><span>帧率调优</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 精选工具 -->
+    <section class="section" id="picks">
+      <div class="section-head">
+        <h2 class="section-title">精选辅助工具档案</h2>
+        <a class="section-link" href="/#update">全部更新 →</a>
+      </div>
+      <p class="section-desc">以下条目均标注最近实测日期与适配系统，热度取自近 7 日站内查看与收藏数据。</p>
+      <div class="card-grid">
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/xinggui-helper12/400/300" width="400" height="300" loading="lazy" alt="星轨挂机助手工具界面截图">
+            <span class="card-badge">挂机脚本</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><a href="/#picks">星轨挂机助手 v3.7.2</a></h3>
+            <p class="card-note">面向回合制与卡牌类手游的循环脚本，支持自定义技能序列与体力阈值。新版修复了安卓 15 授权弹窗卡死问题，并加入断点续跑。</p>
+            <div class="card-tags"><span>回合制</span><span>断点续跑</span><span>安卓 15</span></div>
+            <div class="card-meta"><span>实测 11-24</span><b>热度 9.6</b></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yehang-script08/400/300" width="400" height="300" loading="lazy" alt="夜航自动战斗脚本运行界面">
+            <span class="card-badge">图像识别</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><a href="/#picks">夜航自动战斗脚本 v2.4.0</a></h3>
+            <p class="card-note">以图像识别判断血量与技能冷却，不依赖固定坐标，换机型后无需重录轨迹。对 1080P 与 2K 屏均有原生模板。</p>
+            <div class="card-tags"><span>图像识别</span><span>跨分辨率</span><span>自动战斗</span></div>
+            <div class="card-meta"><span>实测 11-22</span><b>热度 9.3</b></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/anjian-yingshe21/400/300" width="400" height="300" loading="lazy" alt="按键映射工具键位配置界面">
+            <span class="card-badge">按键映射</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><a href="/#picks">幻键映射器 5.1</a></h3>
+            <p class="card-note">把四指操作压缩成两指，支持宏录制与多套键位方案切换。适合射击类和动作类手游，权限仅需无障碍服务，卸载即还原。</p>
+            <div class="card-tags"><span>射击类</span><span>宏录制</span><span>键位方案</span></div>
+            <div class="card-meta"><span>实测 11-20</span><b>热度 8.9</b></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yunshouji-duokai33/400/300" width="400" height="300" loading="lazy" alt="云手机多开管理面板">
+            <span class="card-badge">云手机</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><a href="/#picks">云巢多开管理台</a></h3>
+            <p class="card-note">单账号可挂 20 台云设备，支持批量安装、批量启动与独立设备指纹。11 月版本加入了分时段任务编排，夜间低谷时段自动排队。</p>
+            <div class="card-tags"><span>设备指纹</span><span>批量管理</span><span>任务编排</span></div>
+            <div class="card-meta"><span>实测 11-23</span><b>热度 9.1</b></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/zhentiao-fps45/400/300" width="400" height="300" loading="lazy" alt="帧率调优工具参数面板">
+            <span class="card-badge">性能调优</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><a href="/#picks">帧稳调优面板</a></h3>
+            <p class="card-note">针对中端机型开放帧率上限、渲染分辨率与温控阈值三组参数，附带 12 款热门手游的推荐预设，避免盲目拉满导致降频。</p>
+            <div class="card-tags"><span>帧率上限</span><span>温控策略</span><span>中端机型</span></div>
+            <div class="card-meta"><span>实测 11-19</span><b>热度 8.4</b></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/fangfeng-jiance62/400/300" width="400" height="300" loading="lazy" alt="防封检测工具风险评分界面">
+            <span class="card-badge">防封检测</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><a href="/#picks">环境巡检助手</a></h3>
+            <p class="card-note">检查设备指纹一致性、模拟器特征残留与后台进程暴露，给出 0—100 的风险评分。分数只作参考，不代表官方判定结果。</p>
+            <div class="card-tags"><span>指纹一致性</span><span>风险评分</span><span>环境检测</span></div>
+            <div class="card-meta"><span>实测 11-18</span><b>热度 8.2</b></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/richang-qingli77/400/300" width="400" height="300" loading="lazy" alt="日常任务清理脚本配置页">
+            <span class="card-badge">挂机脚本</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><a href="/#picks">日常任务流水线</a></h3>
+            <p class="card-note">把签到、领取邮件、扫荡副本、清体力串成一条任务链，支持失败重试与超时跳过。适合同时维护多个小号日常的玩家。</p>
+            <div class="card-tags"><span>任务链</span><span>失败重试</span><span>多账号</span></div>
+            <div class="card-meta"><span>实测 11-17</span><b>热度 7.9</b></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/shoushi-luzhi90/400/300" width="400" height="300" loading="lazy" alt="手势录制工具轨迹编辑界面">
+            <span class="card-badge">手势录制</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><a href="/#picks">轨迹手势录制器</a></h3>
+            <p class="card-note">录制一次滑动与点击序列后可循环回放，支持变速、随机偏移与循环间隔设置，降低机械重复带来的轨迹规律性。</p>
+            <div class="card-tags"><span>循环回放</span><span>随机偏移</span><span>变速</span></div>
+            <div class="card-meta"><span>实测 11-15</span><b>热度 7.6</b></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. 最新更新 -->
+    <section class="section" id="update">
+      <div class="section-head">
+        <h2 class="section-title">最新更新与热播动态</h2>
+        <a class="section-link" href="/#rank">看热度榜单 →</a>
+      </div>
+      <p class="section-desc">按时间倒序记录版本发布、适配修复与社区实测结论，日期以 2026 年 11 月 25 日为基准。</p>
+      <div class="update-list">
+
+        <div class="update-item">
+          <span class="update-time">今天 09:30</span>
+          <div class="update-main">
+            <a class="update-name" href="/#picks">星轨挂机助手 v3.7.2 发布</a>
+            <p class="update-desc">修复安卓 15 首次启动授权弹窗卡死，新增断点续跑与体力阈值提醒。</p>
+          </div>
+          <span class="update-type hot">版本</span>
+        </div>
+
+        <div class="update-item">
+          <span class="update-time">今天 08:10</span>
+          <div class="update-main">
+            <a class="update-name" href="/#deep">兼容性对照表补充 9 款机型</a>
+            <p class="update-desc">新增 Redmi K80、iQOO Neo11 等机型的实测结论，含 2K 屏识别偏移数据。</p>
+          </div>
+          <span class="update-type">适配</span>
+        </div>
+
+        <div class="update-item">
+          <span class="update-time">昨天 21:40</span>
+          <div class="update-main">
+            <a class="update-name" href="/#picks">夜航自动战斗脚本 v2.4.0 上线</a>
+            <p class="update-desc">图像识别模板扩展至 14 款手游，血量判断阈值改为可配置。</p>
+          </div>
+          <span class="update-type">版本</span>
+        </div>
+
+        <div class="update-item">
+          <span class="update-time">昨天 18:05</span>
+          <div class="update-main">
+            <a class="update-name" href="/#picks">云巢多开管理台开放分时段任务编排</a>
+            <p class="update-desc">夜间低谷时段自动排队执行，单账号最多挂 20 台云设备。</p>
+          </div>
+          <span class="update-type hot">功能</span>
+        </div>
+
+        <div class="update-item">
+          <span class="update-time">11 月 23 日</span>
+          <div class="update-main">
+            <a class="update-name" href="/#comments">玩家实测：幻键映射器在射击类手游的压枪表现</a>
+            <p class="update-desc">社区提交 37 条实测反馈，多数认为四指压缩后连发稳定性提升，但贴脸转向略钝。</p>
+          </div>
+          <span class="update-type">实测</span>
+        </div>
+
+        <div class="update-item">
+          <span class="update-time">11 月 22 日</span>
+          <div class="update-main">
+            <a class="update-name" href="/#deep">环境巡检助手风险评分模型调整</a>
+            <p class="update-desc">新增模拟器特征残留权重，评分区间由 5 档细化为 10 档。</p>
+          </div>
+          <span class="update-type">规则</span>
+        </div>
+
+        <div class="update-item">
+          <span class="update-time">11 月 20 日</span>
+          <div class="update-main">
+            <a class="update-name" href="/#picks">帧稳调优面板新增 12 款手游预设</a>
+            <p class="update-desc">覆盖开放世界与竞技两类负载场景，中端机型推荐帧率上限默认 45 帧。</p>
+          </div>
+          <span class="update-type">预设</span>
+        </div>
+
+        <div class="update-item">
+          <span class="update-time">11 月 18 日</span>
+          <div class="update-main">
+            <a class="update-name" href="/#picks">轨迹手势录制器加入随机偏移参数</a>
+            <p class="update-desc">循环回放时可在设定范围内浮动点击坐标，减少轨迹规律性。</p>
+          </div>
+          <span class="update-type">版本</span>
+        </div>
+
+        <div class="update-item">
+          <span class="update-time">11 月 16 日</span>
+          <div class="update-main">
+            <a class="update-name" href="/#deep">安卓 15 无障碍授权流程变更说明</a>
+            <p class="update-desc">部分老版本脚本需手动在系统设置中二次确认，站内已整理操作步骤。</p>
+          </div>
+          <span class="update-type">说明</span>
+        </div>
+
+        <div class="update-item">
+          <span class="update-time">11 月 12 日</span>
+          <div class="update-main">
+            <a class="update-name" href="/#category">新增「性能调优」频道并归档 37 条参数档案</a>
+            <p class="update-desc">按帧率、分辨率、温控三组参数归类，便于横向比较不同预设。</p>
+          </div>
+          <span class="update-type">频道</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. 分类入口 -->
+    <section class="section" id="category">
+      <div class="section-head">
+        <h2 class="section-title">按类别筛选工具档案</h2>
+        <a class="section-link" href="/#picks">回到精选 →</a>
+      </div>
+      <p class="section-desc">点击类别可筛选下方档案清单，再次点击同一类别取消筛选。</p>
+      <div class="filter-bar" role="group" aria-label="类别筛选">
+        <span>当前筛选：</span>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+      </div>
+      <div class="cat-grid" id="catGrid">
+        <button class="cat-item" type="button" data-cat="挂机脚本" aria-pressed="false">
+          <strong>挂机脚本</strong><span>循环刷本、日常任务链、断点续跑</span>
+        </button>
+        <button class="cat-item" type="button" data-cat="按键映射" aria-pressed="false">
+          <strong>按键映射</strong><span>多指压缩、宏录制、键位方案切换</span>
+        </button>
+        <button class="cat-item" type="button" data-cat="云手机" aria-pressed="false">
+          <strong>云手机方案</strong><span>离线托管、批量多开、设备指纹</span>
+        </button>
+        <button class="cat-item" type="button" data-cat="图像识别" aria-pressed="false">
+          <strong>图像识别脚本</strong><span>跨分辨率、血量判断、模板匹配</span>
+        </button>
+        <button class="cat-item" type="button" data-cat="性能调优" aria-pressed="false">
+          <strong>性能调优</strong><span>帧率上限、渲染分辨率、温控阈值</span>
+        </button>
+        <button class="cat-item" type="button" data-cat="防封检测" aria-pressed="false">
+          <strong>防封检测</strong><span>指纹一致性、环境巡检、风险评分</span>
+        </button>
+        <button class="cat-item" type="button" data-cat="手势录制" aria-pressed="false">
+          <strong>手势录制</strong><span>轨迹回放、随机偏移、循环间隔</span>
+        </button>
+        <button class="cat-item" type="button" data-cat="新手教程" aria-pressed="false">
+          <strong>新手教程</strong><span>权限说明、首次配置、常见报错</span>
+        </button>
+      </div>
+      <div class="filter-empty" id="filterEmpty">当前类别下暂无匹配档案，试试切换其他类别或清空筛选。</div>
+    </section>
+
+    <!-- 5. 深度解析 -->
+    <section class="section" id="deep">
+      <div class="section-head">
+        <h2 class="section-title">深度解析：四类辅助方案的真实差别</h2>
+      </div>
+      <div class="article-body">
+        <p>
+          很多玩家在挑工具时只看功能清单，结果装上去才发现跑不起来。真正决定一款辅助方案能不能用的，往往是底层实现方式，
+          而不是它宣传支持多少款游戏。把小超辅助网里的档案按实现方式归类，可以清楚地看到四类方案的边界。
+        </p>
+
+        <h3>一、坐标点击型与图像识别型的核心差异</h3>
+        <p>
+          坐标点击型脚本记录的是屏幕上的绝对位置，第 3 个技能按钮在 (860, 1420) 就永远点那里。它的优点是响应快、资源占用低，
+          缺点是换机型、改分辨率、甚至游戏 UI 微调之后全部失效。「日常任务流水线」这类老牌脚本多采用此方式，
+          所以在档案里必须标明适配分辨率。
+        </p>
+        <p>
+          图像识别型脚本则先截图、再匹配模板、最后换算成点击位置。多一步计算，换来的是跨设备迁移能力。
+          「夜航自动战斗脚本」v2.4.0 就是典型代表，它把血量条、技能图标做成模板库，换到 2K 屏只需切换模板集。
+          代价是对帧率和截图权限更敏感，低端机跑起来会明显掉帧。
+        </p>
+        <ul>
+          <li>设备固定、单一游戏、追求低占用：坐标点击型更合适。</li>
+          <li>多设备切换、常换机型：优先选图像识别型，并确认模板库是否覆盖你的分辨率。</li>
+          <li>既要稳定又要迁移：可两者混用，日常用坐标点击，关键环节用识别兜底。</li>
+        </ul>
+
+        <h3>二、云手机方案的风险其实在账号侧</h3>
+        <p>
+          云手机把运行环境搬到远端，本地设备只负责显示。理论上它对本地性能零要求，一台千元机也能同时看 10 个账号。
+          但风险点从设备转移到了登录环境：如果 20 台云设备的指纹高度雷同，反而比本地多开更容易被识别。
+          11 月主流云手机厂商上线独立设备指纹功能后，这个问题的解决成本明显下降，但仍需要在管理台里逐台确认指纹是否真的差异化。
+        </p>
+        <p>
+          另一个容易被忽略的是网络出口。「云巢多开管理台」这类工具支持为不同设备分配不同出口 IP，
+          但套餐价格随出口数量上涨。如果只是挂日常任务，单出口往往够用；如果要同时跑多个需要实时交互的玩法，出口数量就得跟上。
+        </p>
+
+        <h3>三、性能调优不是参数拉满</h3>
+        <p>
+          帧率上限、渲染分辨率、温控阈值三组参数互相牵制。把帧率拉到 120 帧、分辨率保持原生，中端机十分钟内必然降频，
+          实际体验反而不如稳定 60 帧。站内推荐的做法是先定温控阈值，再定分辨率，最后才调帧率上限。
+        </p>
+        <table class="compare-table">
+          <thead>
+            <tr><th>机型档位</th><th>推荐帧率</th><th>渲染分辨率</th><th>温控策略</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>旗舰（近两代）</td><td>90—120 帧</td><td>原生或 1.2 倍</td><td>宽松，允许短时高温</td></tr>
+            <tr><td>中端（骁龙 7 系档）</td><td>45—60 帧</td><td>0.9 倍</td><td>均衡，优先稳定</td></tr>
+            <tr><td>入门（三年以上）</td><td>30—45 帧</td><td>0.75 倍</td><td>严格，控温优先</td></tr>
+          </tbody>
+        </table>
+
+        <h3>四、防封检测能做什么、不能做什么</h3>
+        <p>
+          「环境巡检助手」这类工具检查的是设备指纹一致性、模拟器特征残留、后台进程暴露三项，
+          输出 0—100 的风险评分。它能告诉你环境里有哪些明显的异常特征，但无法预测官方的判定逻辑，
+          也不代表评分低就一定安全。把它当作体检工具而不是保险单，是使用这类方案的基本前提。
+        </p>
+        <p>
+          实际使用时，建议在每次更换云设备、更新脚本版本、切换网络出口之后各跑一次巡检，
+          把三次结果对比着看。分数突然上升通常意味着新引入的某个环节带来了特征变化，这比单次分数的绝对值更有参考价值。
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. 体验指南 -->
+    <section class="section" id="guide">
+      <div class="section-head">
+        <h2 class="section-title">新手体验指南：先看什么、怎么判断</h2>
+      </div>
+      <p class="section-desc">按投入时间从短到长排序，前三步不需要安装任何工具，可以先把判断做完再决定要不要动手。</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-no">1</div>
+          <h4>先确认你的机型是否在适配列表里</h4>
+          <p>打开兼容性对照，找到自己的机型与系统版本。列表里没有的机型不等于不能用，但需要预留更多调试时间。</p>
+        </div>
+        <div class="step">
+          <div class="step-no">2</div>
+          <h4>读权限清单，判断能否接受</h4>
+          <p>只依赖无障碍服务的方案风险最低；需要截图权限、悬浮窗、后台常驻的，要评估自己的接受程度。</p>
+        </div>
+        <div class="step">
+          <div class="step-no">3</div>
+          <h4>看最近一次实测日期</h4>
+          <p>档案超过一个月没有实测记录的，先当作待验证条目。游戏版本更新频繁，旧结论很容易失效。</p>
+        </div>
+        <div class="step">
+          <div class="step-no">4</div>
+          <h4>用副号或小号先跑一轮</h4>
+          <p>第一次使用不要直接挂主号。用副号跑满一个完整的日常循环，观察是否有异常弹窗、掉线或封禁提示。</p>
+        </div>
+        <div class="step">
+          <div class="step-no">5</div>
+          <h4>对比同类条目再决定长期使用</h4>
+          <p>同一类别下至少比较两款，重点看失败重试机制、断点续跑能力和更新频率，而不是功能数量。</p>
+        </div>
+        <div class="step">
+          <div class="step-no">6</div>
+          <h4>固定一套环境，减少变量</h4>
+          <p>确定方案后尽量不再频繁更换脚本版本与网络出口。环境频繁变动本身就是一种异常特征。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2 class="section-title">常见问题</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>挂机脚本一般多久更新一次？</summary>
+          <div class="faq-a">取决于对应游戏的更新节奏。游戏大版本上线后通常 1—3 天内会有适配版本，小版本热更则可能当天跟进。档案页会记录最近一次实测日期，超过一个月没有更新的条目建议先观望。</div>
+        </details>
+        <details>
+          <summary>坐标点击型和图像识别型脚本有什么区别？</summary>
+          <div class="faq-a">坐标点击记录的是屏幕绝对位置，响应快但换机型或改分辨率就失效；图像识别先截图匹配模板再换算点击位置，迁移能力强但对性能和截图权限要求更高。设备固定选前者，多设备切换选后者。</div>
+        </details>
+        <details>
+          <summary>第一次接触辅助工具，从哪个条目开始看比较好？</summary>
+          <div class="faq-a">建议从「幻键映射器」这类只依赖无障碍服务的按键映射工具开始。它不读取屏幕内容、卸载即还原，风险最低，也最容易理解辅助工具的基本工作方式。</div>
+        </details>
+        <details>
+          <summary>云手机多开会比本地多开更安全吗？</summary>
+          <div class="faq-a">不一定。云手机把风险从设备转移到登录环境，如果多台云设备指纹雷同，反而更容易被识别。11 月部分厂商上线独立设备指纹后有所改善，但仍需在管理台逐台确认。</div>
+        </details>
+        <details>
+          <summary>防封检测工具的风险评分准吗？</summary>
+          <div class="faq-a">它只能反映设备指纹一致性、模拟器特征残留、后台进程暴露三类明显特征，无法预测官方判定逻辑。建议把多次巡检结果横向对比看趋势，而不是只看单次分数。</div>
+        </details>
+        <details>
+          <summary>中端机型调帧率应该先动哪个参数？</summary>
+          <div class="faq-a">先定温控阈值，再定渲染分辨率，最后才调帧率上限。顺序反过来容易导致短时高帧后立即降频，实际体验不如稳定的 45—60 帧。站内对照表按机型档位给出了推荐组合。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 8. 用户评论 -->
+    <section class="section" id="comments">
+      <div class="section-head">
+        <h2 class="section-title">玩家实测评论</h2>
+        <a class="section-link" href="/#rank">看热度榜单 →</a>
+      </div>
+      <p class="section-desc">评论来自站内实测提交，内容围绕具体条目与具体机型，仅代表提交者个人体验。</p>
+      <div class="comment-grid">
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">星</span><div><div class="comment-name">星野不打烊</div><div class="comment-date">11-25</div></div></div>
+          <p>星轨挂机助手 v3.7.2 在 Redmi K80 上跑了一晚上，授权弹窗问题确实修好了，断点续跑也正常。<span class="on">体力阈值提醒</span>挺实用。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">阿</span><div><div class="comment-name">阿岚的日常</div><div class="comment-date">11-25</div></div></div>
+          <p>夜航的识别模板在 2K 屏上偶尔会认错血条颜色，手动调了阈值才好。跨分辨率确实方便，但第一次配置还是得花点时间。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">木</span><div><div class="comment-name">木子李挂机中</div><div class="comment-date">11-24</div></div></div>
+          <p>幻键映射器压枪手感比我预期好，四指压成两指之后连发稳了不少。缺点是贴脸转向有点钝，竞技场里要提前预判。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">云</span><div><div class="comment-name">云端牧羊人</div><div class="comment-date">11-24</div></div></div>
+          <p>云巢的分时段编排省心，晚上不用守着。20 台设备的指纹我逐台核对过，确实都不一样，这点比之前用的那家强。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">小</span><div><div class="comment-name">小满不吃辣</div><div class="comment-date">11-23</div></div></div>
+          <p>帧稳面板的预设挺靠谱，我的中端机按推荐设 45 帧加 0.9 倍分辨率，连续玩两小时没明显降频。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">夜</span><div><div class="comment-name">夜航星图</div><div class="comment-date">11-23</div></div></div>
+          <p>环境巡检跑了三次，分数从 42 降到 28，主要是我关掉了两个后台常驻。<span class="on">对比趋势</span>确实比看单次分数有用。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">三</span><div><div class="comment-name">三号线通勤</div><div class="comment-date">11-22</div></div></div>
+          <p>日常任务流水线在小号上跑得挺顺，签到邮件扫荡一条链下来十分钟。大号我还是手动，不太敢全托管。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">橘</span><div><div class="comment-name">橘子汽水加冰</div><div class="comment-date">11-22</div></div></div>
+          <p>轨迹录制器的随机偏移参数是个好更新，之前固定循环太规律，现在看着自然多了。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">冷</span><div><div class="comment-name">冷杉与海</div><div class="comment-date">11-21</div></div></div>
+          <p>说句中肯的，坐标点击型在游戏 UI 一改就全废，我已经转图像识别了。老脚本更新速度跟不上，档案标适配分辨率是对的。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">麦</span><div><div class="comment-name">麦田守望者老周</div><div class="comment-date">11-21</div></div></div>
+          <p>挂了两个月，没出过事，但我也只用副号。这东西心态要放平，别指望百分百安全。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">七</span><div><div class="comment-name">七月的风</div><div class="comment-date">11-20</div></div></div>
+          <p>安卓 15 那个授权二次确认卡了我半天，后来在深度解析里找到操作步骤才解决。建议新版本都把流程写清楚。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">电</span><div><div class="comment-name">电子羊不睡觉</div><div class="comment-date">11-20</div></div></div>
+          <p>云手机的出口 IP 套餐真不便宜，我三个人合用一个出口跑日常，够用但如果要实时交互就不行了。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">半</span><div><div class="comment-name">半糖去冰</div><div class="comment-date">11-19</div></div></div>
+          <p>按键映射的方案切换做得好，射击和动作游戏各存一套，切游戏不用重设。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">老</span><div><div class="comment-name">老猫上树</div><div class="comment-date">11-18</div></div></div>
+          <p>帧率调优那节写得实在，先定温控再定分辨率最后帧率，我之前顺序搞反了，难怪老是降频。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">林</span><div><div class="comment-name">林间有雾</div><div class="comment-date">11-17</div></div></div>
+          <p>夜航的失败重试次数建议默认少一点，我设成 5 次后有一次卡在同一个界面循环了二十分钟。</p>
+        </div>
+
+        <div class="comment">
+          <div class="comment-head"><span class="avatar">阿</span><div><div class="comment-name">阿七手记</div><div class="comment-date">11-16</div></div></div>
+          <p>巡检助手分数低不代表安全，这点得反复强调。我朋友环境分 15，照样因为操作频率太机械被处理了。</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 9. 相关资讯 -->
+    <section class="section" id="news">
+      <div class="section-head">
+        <h2 class="section-title">相关资讯</h2>
+      </div>
+      <div class="news-list">
+
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-android15-01/600/400" width="600" height="400" loading="lazy" alt="安卓 15 无障碍授权流程调整相关配图">
+          <div>
+            <h3 class="news-title"><a href="/#news">安卓 15 无障碍授权二次确认，老版本挂机脚本集中报错</a></h3>
+            <div class="news-meta">2026-11-16 · 适配动态</div>
+            <p class="news-sum">系统层变更导致首次授权需要回到设置页手动确认，星轨、夜航等脚本已在新版本中处理，旧版本用户需手动升级。</p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-yunshouji-02/600/400" width="600" height="400" loading="lazy" alt="云手机独立设备指纹功能相关配图">
+          <div>
+            <h3 class="news-title"><a href="/#news">主流云手机厂商上线独立设备指纹，多开隔离度提升</a></h3>
+            <div class="news-meta">2026-11-12 · 云方案</div>
+            <p class="news-sum">此前多台云设备共享同一指纹是常见特征，新功能允许逐台生成差异化参数，但需在管理台手动开启。</p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-tuxiang-03/600/400" width="600" height="400" loading="lazy" alt="图像识别脚本替代坐标点击相关配图">
+          <div>
+            <h3 class="news-title"><a href="/#news">图像识别脚本在社区热度上升，坐标点击型占比下降</a></h3>
+            <div class="news-meta">2026-11-09 · 技术趋势</div>
+            <p class="news-sum">近一个月站内新增档案中，图像识别型占比首次超过坐标点击型，跨分辨率模板库成为主要卖点。</p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-pingce-04/600/400" width="600" height="400" loading="lazy" alt="帧率调优实测数据相关配图">
+          <div>
+            <h3 class="news-title"><a href="/#news">中端机帧率实测：45 帧稳定优于 120 帧短时峰值</a></h3>
+            <div class="news-meta">2026-11-06 · 性能实测</div>
+            <p class="news-sum">12 款中端机型两小时连续测试显示，帧率上限设为 45—60 帧的组别平均机身温度低 4.2℃，降频次数减少七成。</p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-fangfeng-05/600/400" width="600" height="400" loading="lazy" alt="防封检测评分模型调整相关配图">
+          <div>
+            <h3 class="news-title"><a href="/#news">环境巡检助手评分模型细化，模拟器特征权重上调</a></h3>
+            <div class="news-meta">2026-11-03 · 规则调整</div>
+            <p class="news-sum">评分区间由 5 档细化为 10 档，新增模拟器特征残留权重，同一环境下新旧版本分数可能相差 10 分以上。</p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-chukou-06/600/400" width="600" height="400" loading="lazy" alt="云手机出口 IP 套餐调整相关配图">
+          <div>
+            <h3 class="news-title"><a href="/#news">云手机出口 IP 套餐调整，多出口成本上涨约两成</a></h3>
+            <div class="news-meta">2026-10-30 · 服务变动</div>
+            <p class="news-sum">多家云手机服务商同步调整出口 IP 计价方式，单出口套餐不受影响，多出口方案价格上升，影响批量托管用户。</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 10. 相关推荐 -->
+    <section class="section" id="related">
+      <div class="section-head">
+        <h2 class="section-title">相关推荐与延伸方向</h2>
+      </div>
+      <p class="section-desc">从工具条目延伸到具体玩法方向与判断维度，按主题聚合，与上方热度推荐角度不同。</p>
+      <div class="tag-index">
+        <a href="/#category">安卓 15 无障碍授权</a>
+        <a href="/#deep">跨分辨率模板匹配</a>
+        <a href="/#deep">云手机设备指纹一致性</a>
+        <a href="/#guide">副号先跑一轮的验证方法</a>
+        <a href="/#deep">帧率与温控的取舍顺序</a>
+        <a href="/#comments">射击类四指压缩实测</a>
+        <a href="/#picks">日常任务链的失败重试设计</a>
+        <a href="/#picks">随机偏移与轨迹规律性</a>
+        <a href="/#deep">风险评分多次对比看趋势</a>
+      </div>
+    </section>
+
+    <!-- 11. 榜单 -->
+    <section class="section" id="rank">
+      <div class="section-head">
+        <h2 class="section-title">本周工具热度榜</h2>
+        <a class="section-link" href="/#picks">看全部档案 →</a>
+      </div>
+      <p class="section-desc">统计口径为 2026 年 11 月 18 日至 11 月 25 日的站内查看、收藏与实测提交加权，满分 10 分。</p>
+      <div class="rank-list">
+        <div class="rank-item">
+          <span class="rank-no">1</span>
+          <div><div class="rank-name">星轨挂机助手 v3.7.2</div><div class="rank-sub">挂机脚本 · 安卓 15 授权修复 · 断点续跑</div></div>
+          <span class="rank-score">9.6</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">2</span>
+          <div><div class="rank-name">夜航自动战斗脚本 v2.4.0</div><div class="rank-sub">图像识别 · 14 款手游模板 · 跨分辨率</div></div>
+          <span class="rank-score">9.3</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">3</span>
+          <div><div class="rank-name">云巢多开管理台</div><div class="rank-sub">云手机 · 独立设备指纹 · 分时段编排</div></div>
+          <span class="rank-score">9.1</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">4</span>
+          <div><div class="rank-name">幻键映射器 5.1</div><div class="rank-sub">按键映射 · 四指压缩 · 多套键位方案</div></div>
+          <span class="rank-score">8.9</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">5</span>
+          <div><div class="rank-name">帧稳调优面板</div><div class="rank-sub">性能调优 · 12 款游戏预设 · 温控优先</div></div>
+          <span class="rank-score">8.4</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">6</span>
+          <div><div class="rank-name">环境巡检助手</div><div class="rank-sub">防封检测 · 10 档风险评分 · 指纹一致性</div></div>
+          <span class="rank-score">8.2</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">7</span>
+          <div><div class="rank-name">日常任务流水线</div><div class="rank-sub">挂机脚本 · 任务链 · 失败重试</div></div>
+          <span class="rank-score">7.9</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">8</span>
+          <div><div class="rank-name">轨迹手势录制器</div><div class="rank-sub">手势录制 · 随机偏移 · 变速回放</div></div>
+          <span class="rank-score">7.6</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 右辅助栏 -->
+  <aside class="side-col">
+    <div class="side-panel">
+      <div class="panel-head">本周热搜条目</div>
+      <div class="side-body">
+        <div class="hot-list">
+          <a href="/#picks"><i>1</i><span>星轨挂机助手 安卓 15 授权修复</span></a>
+          <a href="/#picks"><i>2</i><span>夜航脚本 2K 屏模板怎么选</span></a>
+          <a href="/#deep"><i>3</i><span>云手机设备指纹一致性检查</span></a>
+          <a href="/#picks"><i>4</i><span>幻键映射器 射击类压枪设置</span></a>
+          <a href="/#deep"><i>5</i><span>中端机帧率与温控取舍</span></a>
+          <a href="/#picks"><i>6</i><span>日常任务链 失败重试次数</span></a>
+          <a href="/#comments"><i>7</i><span>风险评分 15 分还会被处理吗</span></a>
+          <a href="/#guide"><i>8</i><span>新手先装哪个工具风险最低</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="panel-head">版本时间线</div>
+      <div class="side-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">11-25</div>
+            <div class="tl-text">星轨挂机助手 v3.7.2 修复安卓 15 授权弹窗</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">11-24</div>
+            <div class="tl-text">兼容性对照表补充 Redmi K80 等 9 款机型</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">11-23</div>
+            <div class="tl-text">云巢多开管理台开放分时段任务编排</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">11-22</div>
+            <div class="tl-text">夜航脚本 v2.4.0 模板库扩至 14 款手游</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">11-16</div>
+            <div class="tl-text">安卓 15 无障碍授权流程变更说明上线</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="panel-head">条目可信度分层</div>
+      <div class="side-body">
+        <p class="side-note">
+          <strong>A 级</strong>：30 天内有实测记录，含机型与系统版本，问题清单完整。<br>
+          <strong>B 级</strong>：有实测记录但超过 30 天，结论可能随游戏版本变化。<br>
+          <strong>C 级</strong>：仅有官方说明，无独立实测，标注为待验证。<br>
+          档案页顶部会标明当前等级，建议优先使用 A 级条目。
+        </p>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- ============ 页尾 ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+            <defs>
+              <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3a7bff"/><stop offset="1" stop-color="#00b894"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="url(#lg2)"/>
+            <path d="M12 25.5 L18 13 L24 25.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 21.5 H21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="27.5" cy="14" r="3.2" fill="#fff" opacity=".92"/>
+            <path d="M27.5 19.5 V26" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">小超辅助网</span>
+            <span class="brand-sub">GAME TOOLKIT</span>
+          </span>
+        </div>
+        <p class="footer-desc">
+          面向手游玩家的辅助工具条目库，记录版本、适配机型、权限清单与实测结论，帮助你在投入时间前完成判断。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>工具类别</h4>
+        <a href="/#category">挂机脚本</a>
+        <a href="/#category">按键映射</a>
+        <a href="/#category">云手机方案</a>
+        <a href="/#category">图像识别脚本</a>
+        <a href="/#category">性能调优</a>
+      </div>
+      <div class="footer-col">
+        <h4>内容栏目</h4>
+        <a href="/#overview">领域概览</a>
+        <a href="/#picks">精选工具</a>
+        <a href="/#update">更新动态</a>
+        <a href="/#deep">深度解析</a>
+        <a href="/#rank">热度榜单</a>
+      </div>
+      <div class="footer-col">
+        <h4>使用帮助</h4>
+        <a href="/#guide">新手体验指南</a>
+        <a href="/#faq">常见问题</a>
+        <a href="/#comments">玩家实测评论</a>
+        <a href="/#news">相关资讯</a>
+        <a href="/#related">延伸方向</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 小超辅助网 · 条目信息来自公开资料与站内实测提交，仅供参考，不构成使用建议。</p>
+      <p>请遵守游戏用户协议与当地法律法规，因使用第三方工具产生的后果由使用者自行承担。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* 站内搜索：过滤精选卡片，并给出无结果反馈 */
+  var input = document.getElementById('siteSearch');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#picks .card'));
+  var emptyTip = document.getElementById('filterEmpty');
+  var catButtons = Array.prototype.slice.call(document.querySelectorAll('.cat-item'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-bar .chip'));
+  var activeCat = 'all';
+
+  function cardText(card){
+    return card.textContent.replace(/\s+/g,'');
+  }
+
+  function applyFilter(){
+    var q = (input ? input.value : '').trim().replace(/\s+/g,'');
+    var visible = 0;
+    cards.forEach(function(card){
+      var t = cardText(card);
+      var matchQ = !q || t.indexOf(q) > -1;
+      var matchC = activeCat === 'all' || t.indexOf(activeCat.replace(/\s+/g,'')) > -1;
+      var show = matchQ && matchC;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(emptyTip){
+      emptyTip.classList.toggle('show', visible === 0);
+    }
+  }
+
+  if(input){
+    input.addEventListener('input', applyFilter);
+    input.addEventListener('search', applyFilter);
+  }
+
+  catButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var cat = btn.getAttribute('data-cat');
+      if(activeCat === cat){
+        activeCat = 'all';
+      }else{
+        activeCat = cat;
+      }
+      catButtons.forEach(function(b){
+        b.setAttribute('aria-pressed', b.getAttribute('data-cat') === activeCat ? 'true' : 'false');
+      });
+      chips.forEach(function(c){
+        c.setAttribute('aria-pressed', activeCat === 'all' ? 'true' : 'false');
+      });
+      applyFilter();
+      var picks = document.getElementById('picks');
+      if(picks){ picks.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeCat = 'all';
+      catButtons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      applyFilter();
+    });
+  });
+})();
+</script>
+</body>
+          </html>
